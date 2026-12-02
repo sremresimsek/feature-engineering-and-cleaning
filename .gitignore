@@ -3,3 +3,9 @@ __pycache__/
 .ipynb_checkpoints/
 .env
 missing_data_study/cafe_sales/cleaned_cafe_sales.csv
+
+# Downloaded datasets
+*.csv
+*.tsv
+*.xlsx
+*.xls
