@@ -1,32 +1,36 @@
 # Feature Engineering & Data Cleaning
 
-**Guided data cleaning coursework & practical notebooks** · Python · pandas · NumPy
+**Python · pandas · NumPy · Jupyter Notebook**
 
-This repository collects the data cleaning exercises I practiced while learning to handle missing values, inconsistent records and categorical data.
+These are the data-cleaning notebooks I worked on while practicing missing-value treatment and data consistency checks with pandas.
 
-**Scope and ownership:** These are guided learning exercises, not independently designed production pipelines.
+## Projects
 
-## Study notebooks
+### ☕ Cafe Sales
 
-### Cafe Sales
+[View notebook](missing_data_study/cafe_sales/cafe_sales_cleaning.ipynb)
 
-[Notebook](missing_data_study/cafe_sales/cafe_sales_cleaning.ipynb) · [Raw data](missing_data_study/cafe_sales/dirty_cafe_sales.csv)
+I worked with a deliberately messy cafe transaction dataset and practiced:
+- Converting numeric columns with inconsistent text values
+- Filling some missing fields using quantity, price and total relationships
+- Checking invalid values and inconsistent totals
+- Handling missing categorical values
 
-Recover missing numeric values using quantity, unit price and total relationships. Infer item names only when prices uniquely identify them, preserve unknown categories, and check nonpositive values and inconsistent totals before exporting the cleaned CSV. The fixed price mapping is specific to this exercise.
+### 🚢 Titanic
 
-### Titanic
+[View notebook](missing_data_study/titanic/titanic_cleaning.ipynb)
 
-[Notebook](missing_data_study/titanic/titanic_cleaning.ipynb) · [Data](missing_data_study/titanic/titanic.csv)
+I compared different strategies for handling missing data, including row removal, mean/median age imputation and categorical imputation.
 
-Compare row and column deletion, mean and median age imputation, and categorical mode imputation. This is a comparison of cleaning methods rather than a finalized cleaned dataset.
+## Running the notebooks
 
-## Getting started
+```bash
+python -m venv .venv
+# Activate the environment
+python -m pip install -r requirements.txt
+python -m jupyter notebook
+```
 
-1. Create and activate a Python virtual environment.
-2. Install dependencies: `python -m pip install -r requirements.txt`.
-3. Open Jupyter: `python -m jupyter notebook`.
-4. Run each notebook from its own directory. The Cafe Sales notebook generates `cleaned_cafe_sales.csv` locally.
+The CSV files are not included. Download the datasets and put them next to the notebooks using the filenames in [DATA_SOURCES.md](DATA_SOURCES.md). The Cafe Sales notebook can also export a cleaned CSV locally.
 
-## Data and reproducibility
-
-The notebooks were run locally during the cleanup using Python 3.12. Dependency versions are not locked. See [DATA_SOURCES.md](DATA_SOURCES.md) for dataset information and provenance limitations.
+These are hands-on learning exercises rather than a packaged preprocessing application.
